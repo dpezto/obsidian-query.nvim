@@ -44,10 +44,9 @@ jobs:
           ref: e6fd58c82f2f3fcddd3fe81703d47d6d48fc7b9f # v2.31.0
           path: .deps/snacks.nvim
           persist-credentials: false
-      # windows-latest no longer ships unzip, which action-setup-vim needs; Git for Windows does.
+      # windows-latest no longer ships unzip, which action-setup-vim needs.
       - if: runner.os == 'Windows'
-        shell: pwsh
-        run: Add-Content $env:GITHUB_PATH 'C:\Program Files\Git\usr\bin'
+        run: choco install unzip --no-progress -y
       - uses: rhysd/action-setup-vim@febef33995d6649302e9d88dda81e071b68f16a7 # v1
         with:
           neovim: true
